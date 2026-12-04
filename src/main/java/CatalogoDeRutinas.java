@@ -36,26 +36,18 @@ public class CatalogoDeRutinas {
     }
 
     public Rutina[] buscarRutinaPorNombre(String texto) {
-        Rutina [] coincidencias = new Rutina [numRutinas()];
-        int ocupados=0;
+        int contador_coincidencias = 0, selector_coincidencias=0;
         for (int i=0; i< numRutinas(); i++){
-            if(catalogo[i].getNombre().toLowerCase().contains(texto)){
-                coincidencias[i]=catalogo[i];
-            }
-            else{
-                eliminarRutina(coincidencias[i]);
+            if(catalogo[i].getNombre().toLowerCase().contains(texto.toLowerCase())){
+                contador_coincidencias++;
             }
         }
-        for (int i = 0; i < coincidencias.length; i++) {
-            if (coincidencias[i] != null) {
-                ocupados++;
+        Rutina [] coincidencias = new Rutina [contador_coincidencias];
+        for (int i=0; i< numRutinas(); i++){
+            if(catalogo[i].getNombre().toLowerCase().contains(texto.toLowerCase())){
+                coincidencias[selector_coincidencias]=catalogo[i];
+                selector_coincidencias++;
             }
-        }
-        if(ocupados==0){
-            coincidencias = new Rutina[0];
-        }
-        if(texto==null){
-            coincidencias = catalogo;
         }
         // Busca rutinas cuyo nombre contenga el texto (sin distinguir mayúsculas) y devuelve todas las encontradas
         return coincidencias;
@@ -75,22 +67,22 @@ public class CatalogoDeRutinas {
         Path ruta = Path.of(nombreArchivo);
         try(BufferedReader lector = Files.newBufferedReader(ruta)){
             String cadena;
-                cadena=lector.readLine();
-                while(cadena!=null) {
+            cadena=lector.readLine();
+                while (cadena != null) {
                     Rutina nueva_rutina = new Rutina(cadena, maxEjercicios, maxEstiramientos);
-                    cadena=lector.readLine();
+                    cadena = lector.readLine();
                     while (!cadena.equals("ESTIRAMIENTOS")) {
                         nueva_rutina.agregarEjercicio(cadena);
                         cadena = lector.readLine();
                     }
-                    cadena=lector.readLine();
+                    cadena = lector.readLine();
                     while (!cadena.equals("=====")) {
                         nueva_rutina.agregarEstiramiento(cadena);
                         cadena = lector.readLine();
                     }
                     agregarRutina(nueva_rutina);
-                    cadena= lector.readLine();
-            }
+                    cadena = lector.readLine();
+                }
         }
         // Carga las rutinas desde un archivo de texto y las añade al catálogo
     }
