@@ -68,7 +68,7 @@ public class CatalogoDeRutinas {
         try(BufferedReader lector = Files.newBufferedReader(ruta)){
             String cadena;
             cadena=lector.readLine();
-                while (cadena != null) {
+                while (cadena != null&&!catalogoCompleto()) {
                     Rutina nueva_rutina = new Rutina(cadena, maxEjercicios, maxEstiramientos);
                     cadena = lector.readLine();
                     while (!cadena.equals("ESTIRAMIENTOS")) {
