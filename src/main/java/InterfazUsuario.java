@@ -7,11 +7,14 @@ public class InterfazUsuario {
     private int maxEstiramientos;
 
     public InterfazUsuario(int maxEjercicios, int maxEstiramientos, int maxRutinasEnCatalogo) {
+        this.maxEjercicios = maxEjercicios;
+        this.maxEstiramientos = maxEstiramientos;
+        planificador = new PlanificadorSemanal();
+        catalogo = new CatalogoDeRutinas(maxRutinasEnCatalogo);
         // Inicialización de la herramienta de entrenamiento
     }
 
     public InterfazUsuario(int maxEjercicios, int maxEstiramientos, int maxRutinasEnCatalogo, String archivoRutinas) {
-        this(maxEjercicios, maxEstiramientos, maxRutinasEnCatalogo);
 
         // Cargar las rutinas predefinidas al iniciar la aplicación
     }
@@ -23,10 +26,31 @@ public class InterfazUsuario {
     }
 
     private void menuPrincipal(Scanner scanner) {
+        System.out.println("--- Menú Principal ---");
+        System.out.println("1. Agregar Rutina");
+        System.out.println("2. Consultar/Editar Rutina");
+        System.out.println("3. Planificador Entrenamientos");
+        System.out.println("4. Guardar Rutinas");
+        System.out.println("5. Cargar Rutinas");
+        System.out.println("6. Guardar Plan Semanal");
+        System.out.println("7. Salir");
+        int n = Utilidades.leerNumero(scanner, "Elige una opción: ", 1, 7);
+
         // Muestra el menú principal y gestiona la entrada del usuario para dirigirlo a la opción seleccionada
     }
 
     private void agregarRutina(Scanner scanner) {
+        String nombre;
+        int numEjs, numEsts;
+        String [] ejercicios = new String [maxEjercicios];
+        String [] estiramientos = new String [maxEstiramientos];
+        System.out.print("Nombre de la rutina: ");
+        nombre = scanner.nextLine();
+        System.out.println("Introduce los ejercicios (una línea por ejercicio, escribe 'fin' para terminar):");
+        while (scanner.nextLine()!="fin"){
+            for(int )
+            ejercicios[i] = scanner.nextLine();
+        }
         // Solicita al usuario los datos de la rutina y la añade al catálogo
     }
 
