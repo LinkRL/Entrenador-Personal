@@ -41,35 +41,96 @@ public class InterfazUsuario {
 
     private void agregarRutina(Scanner scanner) {
         String nombre;
-        int numEjs, numEsts;
-        String [] ejercicios = new String [maxEjercicios];
-        String [] estiramientos = new String [maxEstiramientos];
         System.out.print("Nombre de la rutina: ");
         nombre = scanner.nextLine();
+        Rutina nuevaRutina = new Rutina(nombre, maxEjercicios, maxEstiramientos);
         System.out.println("Introduce los ejercicios (una línea por ejercicio, escribe 'fin' para terminar):");
-        while (scanner.nextLine()!="fin"){
-            for(int )
-            ejercicios[i] = scanner.nextLine();
+        String linea;
+        if(!catalogo.catalogoCompleto()) {
+            linea = scanner.nextLine();
+            while (!linea.equalsIgnoreCase("fin")) {
+                nuevaRutina.agregarEjercicio(linea);
+                linea = scanner.nextLine();
+            }
+            System.out.println("Introduce los estiramientos (una línea por estiramiento, escribe 'fin' para terminar):");
+            linea= scanner.nextLine();
+            while (!linea.equalsIgnoreCase("fin")) {
+                nuevaRutina.agregarEstiramiento(linea);
+                linea= scanner.nextLine();
+            }
+            catalogo.agregarRutina(nuevaRutina);
+        }else{
+            System.out.println("No se pudo añadir la rutina.");
         }
         // Solicita al usuario los datos de la rutina y la añade al catálogo
     }
 
     private void consultarRutina(Scanner scanner) {
+        Rutina rutinaSeleccionada = buscarRutinaPorNombre(scanner);
+        editarRutina(scanner, rutinaSeleccionada);
         // Busca una rutina por su nombre y activa el menú de edición
     }
 
     private Rutina buscarRutinaPorNombre(Scanner scanner) {
+        System.out.print("Introduce el texto de la rutina a buscar (-FIN- para volver): ");
+        String nombre;
+        Rutina [] rutinasCoincidentes;
+        Rutina rutinaSeleccionada = null;
+        nombre = scanner.nextLine();
+        if(!nombre.equalsIgnoreCase("-FIN-")) {
+            rutinasCoincidentes = catalogo.buscarRutinaPorNombre(nombre);
+            rutinaSeleccionada = seleccionarRutina(scanner, rutinasCoincidentes);
+        }
+
         // Solicita al usuario un texto para buscar y seleccionar una rutina por su nombre
-        return null; // @todo MODIFICAR PARA DEVOLVER LA RUTINA SELECCIONADA (null si el usuario cancela)
+        return rutinaSeleccionada;
     }
 
     private void editarRutina(Scanner scanner, Rutina seleccionada) {
+        System.out.println(seleccionada.toString());
+        System.out.println("1. Añadir ejercicio");
+        System.out.println("2. Añadir estiramiento");
+        System.out.println("3. Eliminar rutina");
+        System.out.println("4. Volver");
+        String linea = scanner.nextLine();
+        int opcion = Integer.parseInt(linea);
+        switch(opcion) {
+            case 1:
+                System.out.print("Introduce el ejercicio a añadir: ");
+                String ejercicio = scanner.nextLine();
+                seleccionada.agregarEjercicio(ejercicio);
+                break;
+            case 2:
+                System.out.print("Introduce el estiramiento a añadir: ");
+                String estiramiento = scanner.nextLine();
+                seleccionada.agregarEstiramiento(estiramiento);
+                break;
+            case 3:
+                catalogo.eliminarRutina(seleccionada);
+                System.out.println("Rutina eliminada.");
+                break;
+            case 4:
+                consultarRutina(scanner);
+        }
         // Pantalla de edición de rutina
     }
 
     private Rutina seleccionarRutina(Scanner scanner, Rutina[] rutinas) {
+        Rutina rutinaSeleccionada = null;
+        int seleccionada;
+        String mensaje = "Elige una rutina: ";
+        if(rutinas!=null){
+            System.out.println("Rutinas encontradas: ");
+            for (int i = 0; i < rutinas.length; i++) {
+                System.out.println(i + 1 + ". " + rutinas[i].getNombre());
+            }
+            seleccionada = Utilidades.leerNumero(scanner,mensaje,1, rutinas.length);
+            rutinaSeleccionada=rutinas[seleccionada-1];
+        }else{
+            System.out.println("No se encontraron rutinas.");
+        }
         // Muestra las rutinas encontradas y solicita al usuario que elija una
-        return null; // @todo MODIFICAR PARA DEVOLVER LA RUTINA SELECCIONADA
+        return rutinaSeleccionada;
     }
 
     private void planificarEntrenamientos(Scanner scanner) {
