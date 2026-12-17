@@ -1,7 +1,7 @@
 public class Main {
     public static void main(String[] args) {
         int maxEjercicios, maxEstiramientos, maxRutinas;
-        boolean todoBien =comprobarArgs(args);
+        boolean todoBien = comprobarArgs(args);
         String archivoRutinas;
         if(todoBien){
             maxEjercicios = Integer.parseInt(args[0]);
