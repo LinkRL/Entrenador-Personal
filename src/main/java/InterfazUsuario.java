@@ -48,7 +48,7 @@ public class InterfazUsuario {
             System.out.println("5. Cargar Rutinas");
             System.out.println("6. Guardar Plan Semanal");
             System.out.println("7. Salir\n");
-            n = Utilidades.leerNumero(scanner, "Elige una opción: ", 1, 7);
+            n = Utilidades.leerNumero(scanner, "Elige una opción: ", 1, OPCION_SALIR);
             switch (n) {
                 case 1:
                     agregarRutina(scanner);

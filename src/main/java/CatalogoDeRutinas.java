@@ -33,7 +33,7 @@ public class CatalogoDeRutinas {
     }
 
     public Rutina[] buscarRutinaPorNombre(String texto) {
-        int contadorCoincidencias = 0, selector_coincidencias=0;
+        int contadorCoincidencias = 0, selectorCoincidencias=0;
         for (int i=0; i< numRutinas(); i++){
             if(catalogo[i].getNombre().toLowerCase().contains(texto.toLowerCase())){
                 contadorCoincidencias++;
@@ -42,8 +42,8 @@ public class CatalogoDeRutinas {
         Rutina [] coincidencias = new Rutina [contadorCoincidencias];
         for (int i=0; i< numRutinas(); i++){
             if(catalogo[i].getNombre().toLowerCase().contains(texto.toLowerCase())){
-                coincidencias[selector_coincidencias]=catalogo[i];
-                selector_coincidencias++;
+                coincidencias[selectorCoincidencias]=catalogo[i];
+                selectorCoincidencias++;
             }
         }
         // Busca rutinas cuyo nombre contenga el texto (sin distinguir mayúsculas) y devuelve todas las encontradas
@@ -66,21 +66,22 @@ public class CatalogoDeRutinas {
             String cadena;
             cadena=lector.readLine();
                 while (cadena != null&&!catalogoCompleto()) {
-                    Rutina nueva_rutina = new Rutina(cadena, maxEjercicios, maxEstiramientos);
+                    Rutina nuevaRutina = new Rutina(cadena, maxEjercicios, maxEstiramientos);
                     cadena = lector.readLine();
                     while (cadena != null && !cadena.equals("ESTIRAMIENTOS")) {
-                        nueva_rutina.agregarEjercicio(cadena);
+                        nuevaRutina.agregarEjercicio(cadena);
                         cadena = lector.readLine();
                     }
                     cadena = lector.readLine();
                     while (cadena !=null && !cadena.equals("=====")) {
-                        nueva_rutina.agregarEstiramiento(cadena);
+                        nuevaRutina.agregarEstiramiento(cadena);
                         cadena = lector.readLine();
                     }
-                    agregarRutina(nueva_rutina);
+                    agregarRutina(nuevaRutina);
                     cadena = lector.readLine();
                     while(cadena!=null && cadena.isBlank()) {
                         cadena = lector.readLine();
+                        //Bucle para saltar las líneas que pueda haber en blanco entre rutinas
                     }
                 }
         }
@@ -114,13 +115,13 @@ public class CatalogoDeRutinas {
     }
 
     public void eliminarRutina(Rutina seleccionada) {
-        int ultima_pos=numRutinas()-1;
+        int ultimaPos=numRutinas()-1;
         for (int i=0; i<numRutinas(); i++){
                 if (catalogo[i]==seleccionada) {
-                    for(int j = i; j<ultima_pos; j++){
+                    for(int j = i; j<ultimaPos; j++){
                         catalogo[j] = catalogo[j + 1];
                     }
-                    catalogo[ultima_pos]=null;
+                    catalogo[ultimaPos]=null;
                 }
         }
         // Elimina una rutina del catálogo
