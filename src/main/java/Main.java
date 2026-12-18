@@ -3,15 +3,17 @@ public class Main {
         int maxEjercicios, maxEstiramientos, maxRutinas;
         boolean todoBien = comprobarArgs(args);
         String archivoRutinas;
+        InterfazUsuario interfaz;
         if(todoBien){
             maxEjercicios = Integer.parseInt(args[0]);
             maxEstiramientos = Integer.parseInt(args[1]);
             maxRutinas = Integer.parseInt(args[2]);
             try {
-                InterfazUsuario interfaz = new InterfazUsuario(maxEjercicios, maxEstiramientos, maxRutinas);
                 if(args.length==4){
                     archivoRutinas = args[3];
                     interfaz = new InterfazUsuario(maxEjercicios, maxEstiramientos, maxRutinas, archivoRutinas);
+                }else{
+                    interfaz = new InterfazUsuario(maxEjercicios, maxEstiramientos, maxRutinas);
                 }
                 interfaz.iniciar();
             }catch (Exception ex1){
