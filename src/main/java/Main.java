@@ -1,4 +1,12 @@
+/**
+ * Punto de entrada de la aplicación del entrenador personal
+ */
 public class Main {
+    /**
+     * Valida los argumentos y arranca la interfaz de usuario. Con argumentos inválidos muestra el uso.
+     * Cualquier excepción inesperada se captura y se muestra como "Error inesperado"
+     * @param args tres o cuatro argumentos: máximo de ejercicios por rutina, de estiramientos por rutina, de rutinas en el catálogo y, opcionalmente, el fichero con las rutinas iniciales
+     */
     public static void main(String[] args) {
         int maxEjercicios, maxEstiramientos, maxRutinas;
         boolean todoBien = comprobarArgs(args);
@@ -22,9 +30,12 @@ public class Main {
         }else{
             System.out.print("Uso: java Main <maxEjerciciosPorRutina> <maxEstiramientosPorRutina> <maxRutinasEnCatalogo> [archivoRutinas]");
         }
-
-        // Comprueba los argumentos de la línea de comandos y lanza la interfaz de usuario
     }
+    /**
+     * Comprueba que haya tres o cuatro argumentos y que los tres primeros sean enteros no negativos
+     * @param args argumentos de la línea de comandos
+     * @return true si los argumentos son válidos
+     */
     private static boolean comprobarArgs(String[] args){
         boolean todoBien =true;
         int maxEjercicios=0, maxEstiramientos=0, maxRutinas=0;
@@ -44,6 +55,4 @@ public class Main {
         }
         return todoBien;
     }
-
-
 }

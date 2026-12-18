@@ -5,10 +5,10 @@ import java.util.Scanner;
  */
 public class Utilidades {
     /**
-     * Lee una cadena entrante por teclado
-     * @param teclado scanner introducido
-     * @param s mensaje que se quiere mostrar
-     * @return cadena leída
+     * Lee una cadena entrante por teclado.
+     * @param teclado scanner introducido.
+     * @param s mensaje que se quiere mostrar.
+     * @return cadena leída.
      */
     public static String leerCadena(Scanner teclado, String s) {
         System.out.print(s);
@@ -17,16 +17,16 @@ public class Utilidades {
     }
 
     /**
-     * Lee un número introducido por teclado
-     * @param teclado scanner aportado
-     * @param mensaje mensaje que se introduce al leer el número
-     * @param minimo mínimo establecido para que el número sea aceptado
-     * @param maximo máximo establecido para que el número sea aceptado
+     * Lee un número introducido por teclado.
+     * @param teclado scanner aportado.
+     * @param mensaje mensaje que se introduce al leer el número.
+     * @param minimo mínimo establecido para que el número sea aceptado.
+     * @param maximo máximo establecido para que el número sea aceptado.
      * @return número leído
      */
     public static int leerNumero(Scanner teclado, String mensaje, int minimo, int maximo) {
         int n = 0;
-        boolean ok = true;
+        boolean ok;
         do {
             System.out.print(mensaje);
             String linea = teclado.nextLine();
@@ -42,10 +42,10 @@ public class Utilidades {
     }
 
     /**
-     * Lee un día de la semana introducido y muestra un mensaje
-     * @param teclado scanner usado
-     * @param mensaje mensaje que se muestra al introducir el día
-     * @return se devuelve la posición equivalente al día (0 lunes, ... 6 domingo)
+     * Lee un día de la semana introducido y muestra un mensaje.
+     * @param teclado scanner usado.
+     * @param mensaje mensaje que se muestra al introducir el día.
+     * @return se devuelve la posición equivalente al día (0 lunes, ... 6 domingo).
      */
     public static int leerDiaDeLaSemana(Scanner teclado, String mensaje) {
       String dia;
@@ -60,44 +60,45 @@ public class Utilidades {
 
     /**
      * Pasa un string introducido (l, m, x, j, v, s y d) a la posición equivalente. Siendo l lunes, m martes, ...
-     * @param dia string que le llega (día)
-     * @return devuelve la posición equivalente
+     * Si el día es incorrecto o no válido devuelve -1.
+     * @param dia string que le llega (día).
+     * @return devuelve la posición equivalente.
      */
     public static int diaSemanaAPosicion(String dia) {
-        int n_dia;
+        int nDia;
         switch (dia) {
             case "L","l":
-                n_dia=0;
+                nDia=0;
                 break;
             case "M","m":
-                n_dia=1;
+                nDia=1;
                 break;
             case "X","x":
-                n_dia=2;
+                nDia=2;
                 break;
             case "J","j":
-                n_dia=3;
+                nDia=3;
                 break;
             case "V","v":
-                n_dia=4;
+                nDia=4;
                 break;
             case "S","s":
-                n_dia=5;
+                nDia=5;
                 break;
             case "D","d":
-                n_dia=6;
+                nDia=6;
                 break;
             case null, default:
-                n_dia=-1;
+                nDia=-1;
                 break;
         }
-        return n_dia;
+        return nDia;
     }
 
     /**
-     * Pasa la posición introducida a su equivalente en día (mostrado como cadena completa)
-     * @param pos int de la posición introducida
-     * @return devuelve la cadena del día completa
+     * Pasa la posición introducida a su equivalente en día (mostrado como cadena completa).
+     * @param pos int de la posición introducida.
+     * @return devuelve la cadena del día completa.
      */
     public static String posicionADiaSemana(int pos) {
        String dia;

@@ -1,21 +1,36 @@
 import java.io.IOException;
 import java.util.Scanner;
-
+/**
+ * Interfaz de usuario por consola. Coordina el catálogo de rutinas y el planificador semanal, y gestiona
+ * las opciones del menú: agregar, consultar, editar y eliminar rutinas, planificar entrenamientos y
+ * guardar o cargar ficheros.
+ */
 public class InterfazUsuario {
     private CatalogoDeRutinas catalogo;
     private PlanificadorSemanal planificador;
     private int maxEjercicios;
     private int maxEstiramientos;
     private static final int EJERCICIO =0, ESTIRAMIENTO=1, OPCION_SALIR=7;
-
+    /**
+     * Crea la interfaz con un catálogo vacío y un planificador sin rutinas
+     * @param maxEjercicios número máximo de ejercicios por rutina
+     * @param maxEstiramientos número máximo de estiramientos por rutina
+     * @param maxRutinasEnCatalogo número máximo de rutinas en el catálogo
+     */
     public InterfazUsuario(int maxEjercicios, int maxEstiramientos, int maxRutinasEnCatalogo) {
         this.maxEjercicios = maxEjercicios;
         this.maxEstiramientos = maxEstiramientos;
         planificador = new PlanificadorSemanal();
         catalogo = new CatalogoDeRutinas(maxRutinasEnCatalogo);
-        // Inicialización de la herramienta de entrenamiento
     }
-
+    /**
+     * Crea la interfaz y carga las rutinas de un fichero al arrancar, mostrando el mismo mensaje de éxito o de
+     * error que la opción 5 del menú. Si la carga falla, se empieza con el catálogo vacío
+     * @param maxEjercicios número máximo de ejercicios por rutina
+     * @param maxEstiramientos número máximo de estiramientos por rutina
+     * @param maxRutinasEnCatalogo número máximo de rutinas en el catálogo
+     * @param archivoRutinas ruta del fichero con las rutinas iniciales
+     */
     public InterfazUsuario(int maxEjercicios, int maxEstiramientos, int maxRutinasEnCatalogo, String archivoRutinas) {
         this.maxEjercicios = maxEjercicios;
         this.maxEstiramientos = maxEstiramientos;
@@ -27,16 +42,17 @@ public class InterfazUsuario {
         }catch(IOException ex0){
             System.out.println("Error al cargar el archivo.");
         }
-        // Cargar las rutinas predefinidas al iniciar la aplicación
     }
-
+    /**
+     * Muestra el menú principal en bucle, leyendo de la entrada estándar, hasta que el usuario elige salir
+     */
     public void iniciar() {
         Scanner scanner = new Scanner(System.in);
         menuPrincipal(scanner);
         scanner.close();
         //Aunque scanner.close() cierra System.in y eso está prohibido, se deja así porque es como venía por defecto en el repositorio original
     }
-
+    /** Muestra el menú principal y lanza la opción elegida hasta que se selecciona salir */
     private void menuPrincipal(Scanner scanner) {
         int n;
         do{
@@ -70,9 +86,8 @@ public class InterfazUsuario {
                     break;
             }
         }while(n!=OPCION_SALIR);
-    // Muestra el menú principal y gestiona la entrada del usuario para dirigirlo a la opción seleccionada
     }
-
+    /** Pide los datos de una rutina nueva y la añade al catálogo */
     private void agregarRutina(Scanner scanner) {
         String nombre;
         System.out.print("Nombre de la rutina: ");
@@ -90,15 +105,14 @@ public class InterfazUsuario {
         }
         // Solicita al usuario los datos de la rutina y la añade al catálogo
     }
-
+    /** Busca una rutina por nombre y, si se elige una, abre su menú de edición */
     private void consultarRutina(Scanner scanner) {
         Rutina rutinaSeleccionada = buscarRutinaPorNombre(scanner);
         if(rutinaSeleccionada!=null) {
             editarRutina(scanner, rutinaSeleccionada);
         }
-        // Busca una rutina por su nombre y activa el menú de edición
     }
-
+    /** Pide un texto de búsqueda y devuelve la rutina elegida, o null si se cancela con -FIN- */
     private Rutina buscarRutinaPorNombre(Scanner scanner) {
         System.out.print("Introduce el texto de la rutina a buscar (-FIN- para volver): ");
         String nombre;
@@ -109,11 +123,9 @@ public class InterfazUsuario {
             rutinasCoincidentes = catalogo.buscarRutinaPorNombre(nombre);
             rutinaSeleccionada = seleccionarRutina(scanner, rutinasCoincidentes);
         }
-
-        // Solicita al usuario un texto para buscar y seleccionar una rutina por su nombre
         return rutinaSeleccionada;
     }
-
+    /** Muestra la rutina y el menú para añadir un ejercicio o estiramiento, eliminarla o volver */
     private void editarRutina(Scanner scanner, Rutina seleccionada) {
         System.out.println(seleccionada.toString());
         System.out.println("1. Añadir ejercicio");
@@ -137,9 +149,8 @@ public class InterfazUsuario {
                 System.out.println("Rutina eliminada.");
                 break;
         }
-        // Pantalla de edición de rutina
     }
-
+    /** Lista las rutinas encontradas y pide elegir una; si no hay ninguna, vuelve a pedir la búsqueda */
     private Rutina seleccionarRutina(Scanner scanner, Rutina[] rutinas) {
         Rutina rutinaSeleccionada = null;
         int seleccionada;
@@ -155,10 +166,9 @@ public class InterfazUsuario {
             System.out.println("No se encontraron rutinas.");
             rutinaSeleccionada = buscarRutinaPorNombre(scanner);
         }
-        // Muestra las rutinas encontradas y solicita al usuario que elija una
         return rutinaSeleccionada;
     }
-
+    /** Pide un día y una rutina y asigna la rutina a ese día */
     private void planificarEntrenamientos(Scanner scanner) {
         System.out.println("Planificación de entrenamientos para la semana:");
         System.out.print(planificador.toString());
@@ -169,9 +179,8 @@ public class InterfazUsuario {
             String diaLetras = Utilidades.posicionADiaSemana(posicion);
             System.out.println("Rutina planificada para " + diaLetras);
         }
-        // Inicia el proceso de planificación de entrenamientos
     }
-
+    /** Pide un nombre de fichero y guarda en él las rutinas */
     private void guardarRutinas(Scanner scanner) {
         System.out.println("Introduce el nombre del archivo donde guardar las rutinas: ");
         String nombreArchivo = scanner.nextLine();
@@ -181,9 +190,8 @@ public class InterfazUsuario {
         }catch(IOException ex0){
             System.out.println("Error al guardar el archivo.");
         }
-        // Solicita al usuario un nombre de archivo y guarda las rutinas en ese archivo
     }
-
+    /** Pide la ruta de un fichero y carga sus rutinas en el catálogo */
     private void cargarRutinas(Scanner scanner) {
         System.out.println("Introduce la ruta del archivo de donde cargar las rutinas: ");
         String nombreArchivo = scanner.nextLine();
@@ -193,9 +201,8 @@ public class InterfazUsuario {
         }catch(IOException ex0){
             System.out.println("Error al cargar el archivo.");
         }
-        // Solicita al usuario un nombre de archivo y carga las rutinas desde ese archivo
     }
-
+    /** Pide un nombre de fichero y guarda en él el plan semanal */
     private void guardarPlanSemanal(Scanner scanner) {
         System.out.println("Introduce el nombre del archivo donde guardar el plan semanal: ");
         String nombreArchivo = scanner.nextLine();
@@ -205,8 +212,8 @@ public class InterfazUsuario {
         }catch(IOException ex0){
             System.out.println("Error al guardar el archivo.");
         }
-        // Solicita al usuario un nombre de archivo y guarda el plan semanal en ese archivo
     }
+    /** Lee líneas hasta que el usuario escribe fin y las añade a la rutina como ejercicios o estiramientos */
     private void agregarEjercicioOEstiramiento(Scanner scanner, Rutina nuevaRutina, int ejercicioOEstiramiento){
         String linea = scanner.nextLine();
         while (!linea.equalsIgnoreCase("fin")) {
