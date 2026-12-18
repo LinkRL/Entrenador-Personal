@@ -15,31 +15,26 @@ public class Rutina {
     }
 
     public String[] getEjercicios() {
-       String [] ejercicios_c = new String [numEjercicios()];
-        for (int i=0; i<ejercicios_c.length; i++) {
-            ejercicios_c[i]=ejercicios[i];
+       String [] ejerciciosCopia = new String [numEjercicios()];
+        for (int i = 0; i< ejerciciosCopia.length; i++) {
+            ejerciciosCopia[i]=ejercicios[i];
         }
         // Devuelve los ejercicios de la rutina (array de longitud igual al número de ejercicios actuales)
-        return ejercicios_c;
+        return ejerciciosCopia;
     }
 
     public String[] getEstiramientos() {
-        String [] estiramientos_c = new String [numEstiramientos()];
-        for (int i=0; i<estiramientos_c.length; i++) {
-            estiramientos_c[i]=estiramientos[i];
+        String [] estiramientosCopia = new String [numEstiramientos()];
+        for (int i = 0; i< estiramientosCopia.length; i++) {
+            estiramientosCopia[i]=estiramientos[i];
         }
         // Devuelve los estiramientos de la rutina (array de longitud igual al número de estiramientos actuales)
-        return estiramientos_c;
+        return estiramientosCopia;
     }
 
     public boolean agregarEjercicio(String ejercicio) {
         boolean anadido = false;
-        int ocupados=0;
-        for (int i=0; i<ejercicios.length; i++){
-            if (ejercicios[i]!=null){
-                ocupados++;
-            }
-        }
+        int ocupados=contarPosiciones(ejercicios);
         if (ocupados<ejercicios.length){
             ejercicios[ocupados]=ejercicio;
             anadido=true;
@@ -54,12 +49,7 @@ public class Rutina {
 
     public boolean agregarEstiramiento(String estiramiento) {
         boolean anadido = false;
-        int ocupados=0;
-        for (int i=0; i<estiramientos.length; i++){
-            if (estiramientos[i]!=null){
-                ocupados++;
-            }
-        }
+        int ocupados=contarPosiciones(estiramientos);
         if (ocupados<estiramientos.length){
             estiramientos[ocupados]=estiramiento;
             anadido=true;
@@ -73,12 +63,7 @@ public class Rutina {
 
     public boolean ejerciciosCompletos() {
         boolean max = false;
-        int ocupados=0;
-        for (int i=0; i<ejercicios.length; i++){
-            if (ejercicios[i]!=null){
-                ocupados++;
-            }
-        }
+        int ocupados=contarPosiciones(ejercicios);
         if(ocupados==ejercicios.length){
             max=true;
         }
@@ -88,12 +73,7 @@ public class Rutina {
 
     public boolean estiramientosCompletos() {
         boolean max = false;
-        int ocupados=0;
-        for (int i=0; i<estiramientos.length; i++){
-            if (estiramientos[i]!=null){
-                ocupados++;
-            }
-        }
+        int ocupados=contarPosiciones(estiramientos);
         if(ocupados==estiramientos.length){
             max=true;
         }
@@ -102,23 +82,13 @@ public class Rutina {
     }
 
     public int numEjercicios() {
-        int ocupados = 0;
-        for (int i = 0; i < ejercicios.length; i++) {
-            if (ejercicios[i] != null) {
-                ocupados++;
-            }
-        }
+        int ocupados = contarPosiciones(ejercicios);
         // Devuelve el número de ejercicios de la rutina
         return ocupados;
     }
 
     public int numEstiramientos() {
-        int ocupados=0;
-        for (int i=0; i<estiramientos.length; i++){
-            if (estiramientos[i]!=null){
-                ocupados++;
-            }
-        }
+        int ocupados=contarPosiciones(estiramientos);
         // Devuelve el número de estiramientos de la rutina
         return ocupados;
     }
@@ -164,5 +134,14 @@ public class Rutina {
     public int getMaxEstiramientos() {
         // Devuelve el máximo de estiramientos permitidos en la rutina
         return estiramientos.length;
+    }
+    private int contarPosiciones(String [] ejerciciosOEstiramientos){
+        int ocupados=0;
+        for (int i=0; i<ejerciciosOEstiramientos.length; i++){
+            if (ejerciciosOEstiramientos[i]!=null){
+                ocupados++;
+            }
+        }
+        return ocupados;
     }
 }

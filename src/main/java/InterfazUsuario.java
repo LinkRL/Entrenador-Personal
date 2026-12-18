@@ -6,7 +6,7 @@ public class InterfazUsuario {
     private PlanificadorSemanal planificador;
     private int maxEjercicios;
     private int maxEstiramientos;
-    private static final int EJERCICIO =0, ESTIRAMIENTO=1;
+    private static final int EJERCICIO =0, ESTIRAMIENTO=1, OPCION_SALIR=7;
 
     public InterfazUsuario(int maxEjercicios, int maxEstiramientos, int maxRutinasEnCatalogo) {
         this.maxEjercicios = maxEjercicios;
@@ -19,6 +19,7 @@ public class InterfazUsuario {
     public InterfazUsuario(int maxEjercicios, int maxEstiramientos, int maxRutinasEnCatalogo, String archivoRutinas) {
         this.maxEjercicios = maxEjercicios;
         this.maxEstiramientos = maxEstiramientos;
+        planificador = new PlanificadorSemanal();
         catalogo = new CatalogoDeRutinas(maxRutinasEnCatalogo);
         try {
             catalogo.cargarRutinasDeArchivo(archivoRutinas, maxEjercicios, maxEstiramientos);
@@ -33,6 +34,7 @@ public class InterfazUsuario {
         Scanner scanner = new Scanner(System.in);
         menuPrincipal(scanner);
         scanner.close();
+        //Aunque scanner.close() cierra System.in y eso está prohibido, se deja así porque es como venía por defecto en el repositorio original
     }
 
     private void menuPrincipal(Scanner scanner) {
@@ -67,7 +69,7 @@ public class InterfazUsuario {
                     guardarPlanSemanal(scanner);
                     break;
             }
-        }while(n!=7);
+        }while(n!=OPCION_SALIR);
     // Muestra el menú principal y gestiona la entrada del usuario para dirigirlo a la opción seleccionada
     }
 
