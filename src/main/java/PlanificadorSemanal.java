@@ -22,7 +22,7 @@ public class PlanificadorSemanal {
     public String toString() {
         StringBuilder planificador = new StringBuilder();
         int chars_rutina_mas_larga = "Miercoles ".length();
-        int chars_usados=0;
+        int chars_usados;
         for (int i = 0; i < rutinas_dias.length; i++) {
             if (rutinas_dias[i] != null && rutinas_dias[i].getNombre().length() + 1 > chars_rutina_mas_larga) {
                 chars_rutina_mas_larga = rutinas_dias[i].getNombre().length() + 1;
