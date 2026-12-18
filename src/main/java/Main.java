@@ -25,10 +25,10 @@ public class Main {
                 }
                 interfaz.iniciar();
             }catch (Exception ex1){
-                System.out.print("Error inesperado: "+ex1.getMessage());
+                System.out.println("Error inesperado: "+ex1.getMessage());
             }
         }else{
-            System.out.print("Uso: java Main <maxEjerciciosPorRutina> <maxEstiramientosPorRutina> <maxRutinasEnCatalogo> [archivoRutinas]");
+            System.out.println ("Uso: java Main <maxEjerciciosPorRutina> <maxEstiramientosPorRutina> <maxRutinasEnCatalogo> [archivoRutinas]");
         }
     }
     /**

@@ -13,7 +13,6 @@ public class PlanificadorSemanal {
      * Crea un planificador con los siete días libres.
      */
     public PlanificadorSemanal() {
-        // Inicialización del planificador semanal
         this.rutinasDias = new Rutina[NUM_DIAS];
     }
     /**

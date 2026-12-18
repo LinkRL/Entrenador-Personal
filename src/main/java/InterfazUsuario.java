@@ -103,7 +103,6 @@ public class InterfazUsuario {
         }else {
             System.out.println("¡Rutina agregada exitosamente!");
         }
-        // Solicita al usuario los datos de la rutina y la añade al catálogo
     }
     /** Busca una rutina por nombre y, si se elige una, abre su menú de edición */
     private void consultarRutina(Scanner scanner) {
